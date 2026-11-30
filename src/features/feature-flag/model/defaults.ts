@@ -35,10 +35,7 @@ export function defaultValueFor(type: VariationType, index: number): string {
   }
 }
 
-export function newVariation(
-  name = '',
-  value = '',
-): Variation {
+export function newVariation(name = '', value = ''): Variation {
   return { id: newId(), name, value }
 }
 
@@ -89,7 +86,10 @@ export function defaultFlagForm(): FlagFormValues {
     key: 'my-new-feature',
     description: '',
     variationType: 'boolean',
-    variations: [newVariation('enabled', 'true'), newVariation('disabled', 'false')],
+    variations: [
+      newVariation('enabled', 'true'),
+      newVariation('disabled', 'false'),
+    ],
     rules: [],
     defaultRule: newServeRule('disabled'),
     disable: false,

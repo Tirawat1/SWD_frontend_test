@@ -9,7 +9,11 @@ import type {
 } from '../model/types'
 import { serializeGroup } from './serialize-query'
 
-const cond = (attribute: string, operator: Operator, value = ''): Condition => ({
+const cond = (
+  attribute: string,
+  operator: Operator,
+  value = '',
+): Condition => ({
   id: attribute,
   kind: 'condition',
   attribute,
@@ -71,7 +75,11 @@ describe('serializeGroup', () => {
   it('does not wrap a nested group with a single child', () => {
     expect(
       serializeGroup(
-        group('and', cond('role', 'eq', 'admin'), group('or', cond('a', 'eq', 'x'))),
+        group(
+          'and',
+          cond('role', 'eq', 'admin'),
+          group('or', cond('a', 'eq', 'x')),
+        ),
       ),
     ).toBe('role eq "admin" and a eq "x"')
   })
@@ -91,7 +99,9 @@ describe('serializeGroup', () => {
 
   it('skips conditions with no attribute', () => {
     expect(
-      serializeGroup(group('and', cond('', 'eq', 'x'), cond('role', 'eq', 'a'))),
+      serializeGroup(
+        group('and', cond('', 'eq', 'x'), cond('role', 'eq', 'a')),
+      ),
     ).toBe('role eq "a"')
   })
 })

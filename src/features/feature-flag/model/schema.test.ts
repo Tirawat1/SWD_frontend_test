@@ -76,9 +76,9 @@ describe('flagFormSchema', () => {
   it('rejects rule pointing to unknown variation', () => {
     const form = formWithRule()
     form.rules[0].serve.variation = 'ghost'
-    expect(issueAt(form, ['rules', 0, 'serve', 'variation'])?.message).toContain(
-      'ghost',
-    )
+    expect(
+      issueAt(form, ['rules', 0, 'serve', 'variation'])?.message,
+    ).toContain('ghost')
   })
 
   it('rejects default rule pointing to unknown variation', () => {

@@ -70,7 +70,9 @@ function toMetadata(values: FlagFormValues) {
     .filter((m) => m.key.trim())
     .map((m) => [m.key.trim(), m.value] as const)
   const description = values.description.trim()
-  const all = description ? [['description', description] as const, ...entries] : entries
+  const all = description
+    ? [['description', description] as const, ...entries]
+    : entries
   return all.length > 0 ? Object.fromEntries(all) : undefined
 }
 

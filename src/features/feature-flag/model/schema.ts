@@ -1,10 +1,6 @@
 import { z } from 'zod'
 
-import {
-  COMBINATORS,
-  OPERATORS,
-  VARIATION_TYPES,
-} from './types'
+import { COMBINATORS, OPERATORS, VARIATION_TYPES } from './types'
 import type {
   ConditionGroup,
   ConditionNode,
@@ -28,7 +24,7 @@ const conditionSchema = z.object({
 })
 
 // Content rules are checked by walkGroup so nested issue paths stay exact.
-const groupSchema: z.ZodType<ConditionGroup> = z.lazy(() =>
+const groupSchema: z.ZodType<ConditionGroup, ConditionGroup> = z.lazy(() =>
   z.object({
     id: z.string(),
     kind: z.literal('group'),
@@ -37,7 +33,7 @@ const groupSchema: z.ZodType<ConditionGroup> = z.lazy(() =>
   }),
 )
 
-const nodeSchema: z.ZodType<ConditionNode> = z.lazy(() =>
+const nodeSchema: z.ZodType<ConditionNode, ConditionNode> = z.lazy(() =>
   z.union([conditionSchema, groupSchema]),
 )
 
